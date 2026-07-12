@@ -9,14 +9,12 @@ permissions:
 
 jobs:
   powershell:
-    strategy:
-      matrix:
-        os: [windows-latest]
-        shell: [powershell, pwsh]
-    runs-on: ${{ matrix.os }}
+    runs-on: windows-latest
     steps:
       - uses: actions/checkout@v4
-      - name: Run offline tests
-        shell: ${{ matrix.shell }}
+      - name: Run offline tests with Windows PowerShell 5.1
+        shell: powershell
         run: .\tests\Test-AutodlCodex.ps1
-
+      - name: Run offline tests with PowerShell 7
+        shell: pwsh
+        run: .\tests\Test-AutodlCodex.ps1
