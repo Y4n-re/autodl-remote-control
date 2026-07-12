@@ -1,0 +1,4 @@
+interface:
+  display_name: "AutoDL Remote Control"
+  short_description: "Safely operate AutoDL GPU instances from Codex"
+  default_prompt: "Use $autodl-remote-control to configure and safely operate my existing AutoDL GPU instance."

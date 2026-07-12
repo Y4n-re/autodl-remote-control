@@ -1,0 +1,22 @@
+name: test
+
+on:
+  push:
+  pull_request:
+
+permissions:
+  contents: read
+
+jobs:
+  powershell:
+    strategy:
+      matrix:
+        os: [windows-latest]
+        shell: [powershell, pwsh]
+    runs-on: ${{ matrix.os }}
+    steps:
+      - uses: actions/checkout@v4
+      - name: Run offline tests
+        shell: ${{ matrix.shell }}
+        run: .\tests\Test-AutodlCodex.ps1
+
